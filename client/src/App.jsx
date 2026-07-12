@@ -2,6 +2,8 @@ import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import CreateTrip from "./pages/CreateTrip"; 
+import EditTrip from "./pages/EditTrip";
 
 function App() {
   return (
@@ -10,6 +12,9 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/create-trip" element={<CreateTrip />} />
+      <Route path="/edit-trip/:id" element={<EditTrip />} 
+/>
     </Routes>
   );
 }

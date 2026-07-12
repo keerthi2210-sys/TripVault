@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const authRoutes = require("./routes/auth");
+const tripRoutes = require("./routes/tripRoutes");
 
 const app = express();
 
@@ -13,6 +14,9 @@ app.use(express.json());
 
 // Use Authentication Routes
 app.use("/api/auth", authRoutes);
+
+// Use Trip Routes
+app.use("/api/trips", tripRoutes);
 
 // Check MongoDB URI (You can remove this later)
 console.log("Mongo URI:", process.env.MONGO_URI);

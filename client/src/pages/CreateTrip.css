@@ -1,0 +1,57 @@
+.create-trip-container {
+  min-height: 100vh;
+  background: #f4f8fb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+.create-trip-container h2 {
+  color: #2563eb;
+  margin-bottom: 25px;
+}
+
+.trip-form {
+  width: 400px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.trip-form input,
+.trip-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.trip-form textarea {
+  height: 100px;
+  resize: none;
+}
+
+.trip-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.trip-form button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.trip-form button:hover {
+  background: #1d4ed8;
+}
