@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createTrip } from "../services/tripService";
+import { createTrip, uploadTripPhoto } from "../services/tripService";
 import "./CreateTrip.css";
 
 function CreateTrip() {
-
   const navigate = useNavigate();
 
   const [trip, setTrip] = useState({
@@ -13,48 +12,48 @@ function CreateTrip() {
     startDate: "",
     endDate: "",
     description: "",
-    rating: 5
+    rating: 5,
   });
 
+  const [image, setImage] = useState(null);
 
   const handleChange = (e) => {
     setTrip({
       ...trip,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
+  const handleImageChange = (e) => {
+    setImage(e.target.files[0]);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      // Create the trip
+      const newTrip = await createTrip(trip);
 
-      await createTrip(trip);
+      // Upload image if selected
+      if (image) {
+        await uploadTripPhoto(newTrip._id, image);
+      }
 
       alert("Trip created successfully!");
 
       navigate("/dashboard");
-
     } catch (error) {
-
-      console.log(error);
+      console.error(error);
       alert("Failed to create trip");
-
     }
   };
 
-
   return (
-
     <div className="create-trip-container">
-
       <h2>Create New Trip 🌍</h2>
 
-
       <form onSubmit={handleSubmit} className="trip-form">
-
-
         <input
           type="text"
           name="title"
@@ -63,7 +62,6 @@ function CreateTrip() {
           onChange={handleChange}
           required
         />
-
 
         <input
           type="text"
@@ -74,7 +72,6 @@ function CreateTrip() {
           required
         />
 
-
         <label>Start Date</label>
         <input
           type="date"
@@ -83,7 +80,6 @@ function CreateTrip() {
           onChange={handleChange}
           required
         />
-
 
         <label>End Date</label>
         <input
@@ -94,7 +90,6 @@ function CreateTrip() {
           required
         />
 
-
         <textarea
           name="description"
           placeholder="Trip Description"
@@ -102,7 +97,7 @@ function CreateTrip() {
           onChange={handleChange}
         />
 
-
+        <label>Rating (1-5)</label>
         <input
           type="number"
           name="rating"
@@ -112,19 +107,19 @@ function CreateTrip() {
           onChange={handleChange}
         />
 
+        <label>Upload Cover Image</label>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+        />
 
         <button type="submit">
           Create Trip
         </button>
-
-
       </form>
-
-
     </div>
-
   );
 }
-
 
 export default CreateTrip;

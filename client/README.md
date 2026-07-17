@@ -1,16 +1,159 @@
-# React + Vite
+# 🌍 TripVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TripVault is a MERN Stack travel journal application that allows users to securely manage and share their travel memories. Users can register, log in, create trips, upload trip photos using Cloudinary, edit or delete trips, and explore travel experiences through a public profile.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- 🔐 Secure User Authentication using JWT
+- 👤 User Registration & Login
+- ➕ Create New Trips
+- ✏️ Edit Trip Details
+- 🗑️ Delete Trips
+- 📷 Upload Trip Photos with Cloudinary
+- 🖼️ Automatic Cover Image Selection
+- 🖼️ Display Trip Cover Images
+- 🌐 Public Travel Profile (View User Trips)
+- 🔒 Protected Routes
+- ☁️ MongoDB Atlas Database Integration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+- React.js
+- React Router DOM
+- Axios
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JWT Authentication
+- Multer
+- Cloudinary
+
+---
+
+## 📂 Project Structure
+
+```
+TripVault
+│
+├── client
+│   ├── src
+│   ├── public
+│   └── package.json
+│
+├── server
+│   ├── controllers
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── config
+│   └── index.js
+│
+├── screenshots
+│   ├── Login.jpg.png
+│   ├── Dashboard.jpg.png
+│   └── public-profile.jpg.png
+│
+└── README.md
+```
+
+---
+
+## 📸 Screenshots
+
+### 🔐 Login Page
+
+![Login](screenshots/Login.jpg.png)
+
+---
+
+### 🏠 Dashboard
+
+![Dashboard](screenshots/Dashboard.jpg.png)
+
+---
+
+### 🌐 Public Travel Profile
+
+![Public Profile](screenshots/public-profile.jpg.png)
+
+---
+
+## ⚙️ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/keerthi2210-sys/TripVault.git
+```
+
+### Backend Setup
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+### Frontend Setup
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file inside the **server** folder and add the following:
+
+```env
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+---
+
+## 🌟 Week 3 Enhancements
+
+- ✅ Cloudinary Image Upload
+- ✅ Automatic Cover Image Selection
+- ✅ Multiple Trip Photos Support
+- ✅ Public Travel Profile
+- ✅ Responsive Dashboard UI
+- ✅ MongoDB Atlas Integration
+
+---
+
+## 👩‍💻 Author
+
+**Keerthana Rani**
+
+MCA Student | MERN Stack Developer
+
+GitHub Profile: https://github.com/keerthi2210-sys
+
+---
+
+## 📜 License
+
+This project was developed as part of the **CodGen Virtual Internship Program** for educational and learning purposes.

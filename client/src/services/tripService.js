@@ -43,3 +43,23 @@ export const deleteTrip = async (id) => {
   const response = await axios.delete(`${API_URL}/${id}`, config());
   return response.data;
 };
+
+// Upload Trip Photo
+export const uploadTripPhoto = async (id, imageFile) => {
+  const formData = new FormData();
+
+  formData.append("image", imageFile);
+
+  const response = await axios.post(
+    `${API_URL}/${id}/upload`,
+    formData,
+    {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
+
+  return response.data;
+};

@@ -24,6 +24,19 @@ const tripSchema = new mongoose.Schema(
       min: 1,
       max: 5,
     },
+
+    // Week 3 Fields
+    coverImage: {
+      type: String,
+      default: "",
+    },
+
+    photos: [
+      {
+        type: String,
+      },
+    ],
+
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
