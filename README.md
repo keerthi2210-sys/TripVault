@@ -1,47 +1,101 @@
 # 🌍 TripVault
 
-## Project Description
+TripVault is a MERN Stack travel journal application that allows users to securely manage and share their travel memories. Users can register, log in, create trips, upload trip photos using Cloudinary, edit or delete trips, and explore travel experiences through a public profile.
 
-TripVault is a MERN Stack web application developed as part of my CodGen Virtual Internship. It helps users manage their travel plans by allowing them to create, view, update, and delete trip details after logging in securely.
+---
 
-## Features
+## 🚀 Features
 
-### Week 1
+- 🔐 Secure User Authentication using JWT
+- 👤 User Registration & Login
+- ➕ Create New Trips
+- ✏️ Edit Trip Details
+- 🗑️ Delete Trips
+- 📷 Upload Trip Photos with Cloudinary
+- 🖼️ Automatic Cover Image Selection
+- 🖼️ Display Trip Cover Images
+- 🌐 Public Travel Profile (View User Trips)
+- 🔒 Protected Routes
+- ☁️ MongoDB Atlas Database Integration
 
-* User Registration
-* User Login
-* JWT Authentication
-* Protected Dashboard
-* Logout
+---
 
-### Week 2
-
-* Create a Trip
-* View Trips
-* Edit Trip Details
-* Delete Trips
-* User-specific Trip Management
-
-## Technologies Used
+## 🛠️ Tech Stack
 
 ### Frontend
-
-* React.js
-* React Router
-* Axios
-* CSS
-
-### Backend
-
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
-* JWT Authentication
-
-## How to Run the Project
+- React.js
+- React Router DOM
+- Axios
+- CSS
 
 ### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JWT Authentication
+- Multer
+- Cloudinary
+
+---
+
+## 📂 Project Structure
+
+```
+TripVault
+│
+├── client
+│   ├── src
+│   ├── public
+│   └── package.json
+│
+├── server
+│   ├── controllers
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── config
+│   └── index.js
+│
+├── screenshots
+│   ├── Login.jpg.png
+│   ├── Dashboard.jpg.png
+│   └── public-profile.jpg.png
+│
+└── README.md
+```
+
+---
+
+## 📸 Screenshots
+
+### 🔐 Login Page
+
+![Login](screenshots/Login.jpg.png)
+
+---
+
+### 🏠 Dashboard
+
+![Dashboard](screenshots/Dashboard.jpg.png)
+
+---
+
+### 🌐 Public Travel Profile
+
+![Public Profile](screenshots/public-profile.jpg.png)
+
+---
+
+## ⚙️ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/keerthi2210-sys/TripVault.git
+```
+
+### Backend Setup
 
 ```bash
 cd server
@@ -49,7 +103,7 @@ npm install
 npm run dev
 ```
 
-### Frontend
+### Frontend Setup
 
 ```bash
 cd client
@@ -57,17 +111,49 @@ npm install
 npm run dev
 ```
 
-## What I Learned
+---
 
-* Building a full-stack MERN application
-* Creating REST APIs
-* Using MongoDB with Mongoose
-* Implementing JWT Authentication
-* Performing CRUD operations
-* Connecting the frontend and backend using Axios
+## 🔑 Environment Variables
 
-## Author
+Create a `.env` file inside the **server** folder and add the following:
+
+```env
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+---
+
+## 🌟 Week 3 Enhancements
+
+- ✅ Cloudinary Image Upload
+- ✅ Automatic Cover Image Selection
+- ✅ Multiple Trip Photos Support
+- ✅ Public Travel Profile
+- ✅ Responsive Dashboard UI
+- ✅ MongoDB Atlas Integration
+
+---
+
+## 👩‍💻 Author
 
 **Keerthana Rani**
 
-Aspiring Full Stack Developer
+MCA Student | MERN Stack Developer
+
+GitHub Profile: https://github.com/keerthi2210-sys
+
+---
+
+## 📜 License
+
+This project was developed as part of the **CodGen Virtual Internship Program** for educational and learning purposes.
