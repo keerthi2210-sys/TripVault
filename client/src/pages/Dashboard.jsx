@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import API from "../services/api";
 import { getTrips, deleteTrip } from "../services/tripService";
 import "./Dashboard.css";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 function Dashboard() {
   const [user, setUser] = useState(null);
@@ -27,7 +29,6 @@ function Dashboard() {
         });
 
         console.log("Logged-in User:", userRes.data);
-
         setUser(userRes.data);
 
         // Get all trips
@@ -42,9 +43,11 @@ function Dashboard() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
-        alert("Session expired. Please login again.");
+        toast.error("Session expired. Please login again.");
 
-        navigate("/login");
+        setTimeout(() => {
+          navigate("/login");
+        }, 1000);
       }
     };
 
@@ -72,23 +75,21 @@ function Dashboard() {
 
       setTrips(trips.filter((trip) => trip._id !== id));
 
-      alert("Trip deleted successfully");
+      toast.success("Trip Deleted Successfully! 🗑️");
     } catch (error) {
       console.log(error);
 
-      alert("Failed to delete trip");
+      toast.error("Failed to Delete Trip");
     }
   };
 
   if (!user) {
-    return <h2 className="loading">Loading...</h2>;
-  }
+  return <LoadingSpinner />;
+}
 
   return (
     <div className="dashboard-container">
-
       {/* Header */}
-
       <div className="dashboard-header">
         <h2>🌍 TripVault</h2>
 
@@ -101,10 +102,8 @@ function Dashboard() {
       </div>
 
       {/* Main Content */}
-
       <div className="dashboard-content">
         <div className="profile-card">
-
           <h1>Welcome 👋</h1>
 
           <h2>{user.name}</h2>
@@ -116,13 +115,10 @@ function Dashboard() {
           <hr />
 
           {/* Trip Header */}
-
           <div className="trip-header">
-
             <h2>My Trips</h2>
 
             <div className="trip-buttons">
-
               <button
                 className="add-trip-btn"
                 onClick={() => navigate("/create-trip")}
@@ -136,31 +132,24 @@ function Dashboard() {
               >
                 🌐 View Public Profile
               </button>
-
             </div>
-
           </div>
 
           {/* Trip List */}
-
           {trips.length === 0 ? (
             <p className="no-trips">
-              No trips yet. Create your first trip!
+              🌍 You haven't added any trips yet. Start your journey by creating your first trip!
             </p>
           ) : (
             <div className="trip-list">
-
               {trips.map((trip) => (
-
                 <div
                   className="trip-card"
                   key={trip._id}
                 >
-
                   <h3>{trip.title}</h3>
 
                   {/* Cover Image */}
-
                   {trip.coverImage && (
                     <img
                       src={trip.coverImage}
@@ -192,7 +181,6 @@ function Dashboard() {
                   </p>
 
                   <div className="trip-actions">
-
                     <button
                       className="edit-btn"
                       onClick={() =>
@@ -210,16 +198,11 @@ function Dashboard() {
                     >
                       🗑 Delete
                     </button>
-
                   </div>
-
                 </div>
-
               ))}
-
             </div>
           )}
-
         </div>
       </div>
     </div>

@@ -77,3 +77,21 @@ body {
 .login-link a:hover {
   text-decoration: underline;
 }
+/* ===========================
+   Responsive Design
+=========================== */
+
+@media (max-width: 768px) {
+
+  .register-container {
+    padding: 20px;
+  }
+
+  .register-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    box-sizing: border-box;
+  }
+
+}

@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/trips";
+// Backend URL (Local for development, Render for production)
+const API_URL = `${
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+}/trips`;
 
 // Get JWT token from localStorage
 const getToken = () => {
@@ -47,7 +50,6 @@ export const deleteTrip = async (id) => {
 // Upload Trip Photo
 export const uploadTripPhoto = async (id, imageFile) => {
   const formData = new FormData();
-
   formData.append("image", imageFile);
 
   const response = await axios.post(

@@ -109,3 +109,40 @@
   font-style: italic;
   text-align: center;
 }
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+@media (max-width: 768px) {
+
+  .trip-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .trip-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .add-trip-btn,
+  .profile-btn {
+    width: 100%;
+  }
+
+  .trip-card {
+    padding: 15px;
+  }
+
+  .trip-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .trip-card p {
+    font-size: 14px;
+  }
+
+}

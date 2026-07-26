@@ -55,3 +55,21 @@
 .trip-form button:hover {
   background: #1d4ed8;
 }
+/* ===========================
+   Responsive Design
+=========================== */
+
+@media (max-width: 768px) {
+
+  .create-trip-container {
+    padding: 20px;
+  }
+
+  .trip-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+}

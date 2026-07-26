@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { createTrip, uploadTripPhoto } from "../services/tripService";
 import "./CreateTrip.css";
 
@@ -32,20 +33,23 @@ function CreateTrip() {
     e.preventDefault();
 
     try {
-      // Create the trip
+      // Create Trip
       const newTrip = await createTrip(trip);
 
-      // Upload image if selected
+      // Upload Cover Image
       if (image) {
         await uploadTripPhoto(newTrip._id, image);
       }
 
-      alert("Trip created successfully!");
+      toast.success("Trip Created Successfully! 🌍");
 
-      navigate("/dashboard");
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1000);
+
     } catch (error) {
       console.error(error);
-      alert("Failed to create trip");
+      toast.error("Failed to Create Trip");
     }
   };
 
@@ -54,6 +58,7 @@ function CreateTrip() {
       <h2>Create New Trip 🌍</h2>
 
       <form onSubmit={handleSubmit} className="trip-form">
+
         <input
           type="text"
           name="title"
@@ -117,6 +122,7 @@ function CreateTrip() {
         <button type="submit">
           Create Trip
         </button>
+
       </form>
     </div>
   );

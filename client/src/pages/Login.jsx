@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import API from "../services/api";
 import "./Login.css";
 
@@ -27,23 +28,23 @@ function Login() {
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      alert(res.data.message);
+      toast.success(res.data.message || "Login Successful!");
 
-      navigate("/dashboard");
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1000);
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+      toast.error(err.response?.data?.message || "Login Failed");
     }
   };
 
   return (
     <div className="login-container">
       <div className="login-card">
-
         <h1>🌍 TripVault</h1>
         <p>Welcome Back!</p>
 
         <form onSubmit={handleSubmit}>
-
           <div className="input-group">
             <input
               type="email"
@@ -69,14 +70,12 @@ function Login() {
           <button className="login-btn" type="submit">
             Login
           </button>
-
         </form>
 
         <div className="register-link">
           Don't have an account?{" "}
           <Link to="/register">Register</Link>
         </div>
-
       </div>
     </div>
   );

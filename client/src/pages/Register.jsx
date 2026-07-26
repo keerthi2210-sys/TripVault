@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import API from "../services/api";
 import "./Register.css";
 
@@ -25,12 +26,15 @@ function Register() {
     try {
       const res = await API.post("/auth/register", formData);
 
-      alert(res.data.message);
+      toast.success(res.data.message || "Registration Successful!");
 
-      // Redirect to login page after successful registration
-      navigate("/login");
+      setTimeout(() => {
+        navigate("/login");
+      }, 1000);
     } catch (err) {
-      alert(err.response?.data?.message || "Registration Failed");
+      toast.error(
+        err.response?.data?.message || "Registration Failed"
+      );
     }
   };
 
@@ -80,7 +84,8 @@ function Register() {
         </form>
 
         <div className="login-link">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
         </div>
       </div>
     </div>
