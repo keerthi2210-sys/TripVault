@@ -1,47 +1,49 @@
 import axios from "axios";
 
-// Backend URL (Local for development, Render for production)
+// Backend URL
 const API_URL = `${
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/api`
+    : "http://localhost:5000/api"
 }/trips`;
 
-// Get JWT token from localStorage
+// Get JWT token
 const getToken = () => {
   return localStorage.getItem("token");
 };
 
-// Axios config with Authorization header
+// Axios config
 const config = () => ({
   headers: {
     Authorization: `Bearer ${getToken()}`,
   },
 });
 
-// Create a trip
+// Create Trip
 export const createTrip = async (tripData) => {
   const response = await axios.post(API_URL, tripData, config());
   return response.data;
 };
 
-// Get all trips
+// Get Trips
 export const getTrips = async () => {
   const response = await axios.get(API_URL, config());
   return response.data;
 };
 
-// Get single trip
+// Get Trip by ID
 export const getTripById = async (id) => {
   const response = await axios.get(`${API_URL}/${id}`, config());
   return response.data;
 };
 
-// Update trip
+// Update Trip
 export const updateTrip = async (id, tripData) => {
   const response = await axios.put(`${API_URL}/${id}`, tripData, config());
   return response.data;
 };
 
-// Delete trip
+// Delete Trip
 export const deleteTrip = async (id) => {
   const response = await axios.delete(`${API_URL}/${id}`, config());
   return response.data;
