@@ -157,7 +157,7 @@ VITE_API_URL=your_backend_url
 ![Dashboard](images/dashboard.png)
 
 ### Create Trip
-![Create Trip](images/create-trip.png)
+![Create Trip](images/createtrip.png)
 
 ### Public Profile
 ![Profile](images/profile.png)
