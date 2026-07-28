@@ -11,12 +11,12 @@ function PublicProfile() {
     const fetchTrips = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/trips/public/${userId}`
+          `${import.meta.env.VITE_API_URL}/api/trips/public/${userId}`
         );
 
         setTrips(res.data);
       } catch (error) {
-        console.log(error);
+        console.log("Error fetching public trips:", error);
       }
     };
 
@@ -25,7 +25,6 @@ function PublicProfile() {
 
   return (
     <div className="public-container">
-
       <div className="public-header">
         <h1>🌍 TripVault Public Profile</h1>
         <p>Explore travel memories shared by this traveler.</p>
@@ -40,7 +39,6 @@ function PublicProfile() {
         <div className="public-trip-list">
           {trips.map((trip) => (
             <div className="public-trip-card" key={trip._id}>
-
               {trip.coverImage && (
                 <img
                   src={trip.coverImage}
@@ -49,7 +47,6 @@ function PublicProfile() {
               )}
 
               <div className="public-content">
-
                 <h2>{trip.title}</h2>
 
                 <p>
@@ -73,14 +70,11 @@ function PublicProfile() {
                 <p>
                   <strong>⭐ Rating:</strong> {trip.rating}/5
                 </p>
-
               </div>
-
             </div>
           ))}
         </div>
       )}
-
     </div>
   );
 }
