@@ -10,13 +10,22 @@ function PublicProfile() {
   useEffect(() => {
     const fetchTrips = async () => {
       try {
-        const res = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/trips/public/${userId}`
-        );
+        const apiUrl = `${import.meta.env.VITE_API_URL}/api/trips/public/${userId}`;
+
+        console.log("API URL:", apiUrl);
+
+        const res = await axios.get(apiUrl);
+
+        console.log("API Response:", res.data);
 
         setTrips(res.data);
       } catch (error) {
         console.log("Error fetching public trips:", error);
+
+        if (error.response) {
+          console.log("Response Data:", error.response.data);
+          console.log("Status Code:", error.response.status);
+        }
       }
     };
 
