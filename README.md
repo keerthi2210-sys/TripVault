@@ -150,15 +150,17 @@ VITE_API_URL=your_backend_url
 
 ## 📸 Screenshots
 
-(Add screenshots of)
+### Login Page
+![Login Page](images/login.png)
 
-- Home Page
-- Login Page
-- Dashboard
-- Create Trip Page
-- Public Profile Page
+### Dashboard
+![Dashboard](images/dashboard.png)
 
----
+### Create Trip
+![Create Trip](images/create-trip.png)
+
+### Public Profile
+![Profile](images/profile.png)
 
 ## 🔮 Future Enhancements
 
