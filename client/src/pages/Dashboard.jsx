@@ -37,6 +37,9 @@ function Dashboard() {
 
         setUser(userRes.data);
 
+        // 👇 Check what user data is returned
+        console.log("Logged in user:", userRes.data);
+
         // Get Trips
         const tripData = await getTrips();
 
@@ -86,19 +89,13 @@ function Dashboard() {
 
   return (
     <>
-      {/* Navbar */}
       <Navbar />
 
-       <HeroBanner />
+      <HeroBanner />
 
-  <div className="dashboard-container">
-
-        {/* Main Content */}
-
+      <div className="dashboard-container">
         <div className="dashboard-content">
-
           <div className="profile-card">
-
             <h1>Welcome 👋</h1>
 
             <h2>{user.name}</h2>
@@ -109,14 +106,10 @@ function Dashboard() {
 
             <hr />
 
-            {/* Trip Header */}
-
             <div className="trip-header">
-
               <h2>My Trips</h2>
 
               <div className="trip-buttons">
-
                 <button
                   className="add-trip-btn"
                   onClick={() => navigate("/create-trip")}
@@ -130,12 +123,8 @@ function Dashboard() {
                 >
                   🌐 View Public Profile
                 </button>
-
               </div>
-
             </div>
-
-            {/* Trip List */}
 
             {trips.length === 0 ? (
               <p className="no-trips">
@@ -144,14 +133,8 @@ function Dashboard() {
               </p>
             ) : (
               <div className="trip-list">
-
                 {trips.map((trip) => (
-
-                  <div
-                    className="trip-card"
-                    key={trip._id}
-                  >
-
+                  <div className="trip-card" key={trip._id}>
                     <h3>{trip.title}</h3>
 
                     {trip.coverImage && (
@@ -163,8 +146,7 @@ function Dashboard() {
                     )}
 
                     <p>
-                      <strong>📍 Destination:</strong>{" "}
-                      {trip.destination}
+                      <strong>📍 Destination:</strong> {trip.destination}
                     </p>
 
                     <p>
@@ -183,44 +165,32 @@ function Dashboard() {
                     </p>
 
                     <p>
-                      <strong>⭐ Rating:</strong>{" "}
-                      {trip.rating}/5
+                      <strong>⭐ Rating:</strong> {trip.rating}/5
                     </p>
 
                     <div className="trip-actions">
-
                       <button
                         className="edit-btn"
-                        onClick={() =>
-                          navigate(`/edit-trip/${trip._id}`)
-                        }
+                        onClick={() => navigate(`/edit-trip/${trip._id}`)}
                       >
                         ✏️ Edit
                       </button>
 
                       <button
                         className="delete-btn"
-                        onClick={() =>
-                          handleDelete(trip._id)
-                        }
+                        onClick={() => handleDelete(trip._id)}
                       >
                         🗑 Delete
                       </button>
-
                     </div>
-
                   </div>
-
                 ))}
-
               </div>
             )}
-
           </div>
-
         </div>
-
       </div>
+
       <Footer />
     </>
   );
